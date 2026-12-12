@@ -41,3 +41,94 @@ hl.unbind("SUPER + X")
 hl.bind("SUPER + X", hl.dsp.exec_cmd("obsidian -disable-gpu --enable-wayland-ime")) -- Text editor
 hl.unbind("CTRL + SHIFT + ESCAPE")
 hl.bind("CTRL + SHIFT + ESCAPE", hl.dsp.exec_cmd("kitty -1 fish -c btop")) -- Task manager
+
+--- Rules ---
+
+-- Suppress maximize
+hl.window_rule({
+	match = { class = ".*" },
+	suppress_event = "maximize",
+})
+
+-- Fix xwayland drags
+hl.window_rule({
+	match = {
+		class = "^$",
+		title = "^$",
+		xwayland = true,
+		float = true,
+		fullscreen = false,
+		pin = false,
+	},
+	no_focus = true,
+})
+
+-- Signal
+hl.window_rule({
+	match = { class = "^([Ss]ignal)$" },
+	focus_on_activate = false,
+	no_screen_share = true,
+})
+
+-- Game launchers
+hl.window_rule({
+	match = { class = "^([Ss]team|[Hh]eroic|net.lutris.Lutris|io.github.Faugus.faugus-launcher)$" },
+	no_blur = true,
+	no_shadow = true,
+	opaque = true,
+	idle_inhibit = "fullscreen",
+	immediate = true,
+})
+hl.window_rule({
+	match = {
+		class = "^([Ss]team)$",
+		title = "negative:^([Ss]team)$",
+	},
+	float = true,
+	center = true,
+})
+
+-- Games
+hl.window_rule({
+	match = { class = "^(gamescope)$" },
+	no_blur = true,
+	no_shadow = true,
+	opaque = true,
+	idle_inhibit = "fullscreen",
+	immediate = true,
+})
+hl.window_rule({
+	match = { class = "^(steam_app.*)$" },
+	no_blur = true,
+	no_shadow = true,
+	opaque = true,
+	idle_inhibit = "fullscreen",
+	immediate = true,
+	float = true,
+	center = true,
+	size = { 1920, 1080 },
+})
+
+-- File manager
+hl.window_rule({
+	match = { class = "^(org.kde.dolphin)$" },
+	float = true,
+	center = true,
+	size = { 1500, 850 },
+})
+
+-- Volume control
+hl.window_rule({
+	match = { class = "^(pavucontrol-qt)$" },
+	float = true,
+	center = true,
+	size = { 1280, 800 },
+})
+
+-- Viewers
+hl.window_rule({
+	match = { class = "^(imv|mpv|zathura)$" },
+	float = true,
+	center = true,
+	size = { 875, 600 },
+})
