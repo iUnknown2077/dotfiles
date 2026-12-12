@@ -1,0 +1,6 @@
+# Start with shuffle enabled
+shuffle = true
+
+# Initial directory for the file browser ('o' key)
+initial_directory = "~/Muzyka"
+theme = ""
