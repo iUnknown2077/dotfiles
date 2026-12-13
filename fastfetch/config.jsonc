@@ -25,7 +25,7 @@
     { "type": "custom", "format": "── HARDWARE ────────────────────────────────────────────" },
     { "type": "cpu", "key": "CPU" },
     { "type": "gpu", "format": "{1} {2}", "key": "GPU", "detectionMethod": "pci" },
-    { "type": "memory", "key": "RAM" },
+    { "type": "memory", "key": "MEMORY" },
     { "type": "disk", "key": "DISK", "folders": ["/"] },
     "break",
 

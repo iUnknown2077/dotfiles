@@ -11,7 +11,7 @@ end)
 hl.config({
 	input = {
 		kb_layout = "pl",
-		kb_options = "compose:caps",
+		--kb_options = "compose:caps",
 		numlock_by_default = true,
 		repeat_delay = 250,
 		repeat_rate = 35,
@@ -131,4 +131,11 @@ hl.window_rule({
 	float = true,
 	center = true,
 	size = { 875, 600 },
+})
+
+-- HDR in fullscreen disabled
+hl.config({
+	render = {
+		cm_auto_hdr = 0,
+	},
 })
