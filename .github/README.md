@@ -24,7 +24,11 @@ My personal Hyprland setup for **P3DROVFX** dotfiles.
 | **🎨 Matugen** | Custom Material You templates |
 | **📝 NeoVim** | LazyVim with small changes |
 
+<br>
+
 <img src="assets/2b351775-8844-4cec-9e61-dcc244191827.png" alt="Desktop preview" width="100%" />
+
+<br>
 
 >[!WARNING]
 > This is an **EXTREMELY personal** configuration, so expect opinionated choices.
