@@ -3,7 +3,7 @@
 <br>
 
 # ii-p3drovfx
-**A material 3 expressive shell for Hyprland**
+## **A material 3 expressive shell for Hyprland**
 
 <br>
 
@@ -23,6 +23,8 @@ My personal Hyprland setup for **P3DROVFX** dotfiles.
 | **🪟 Hyprland** | Custom keybinds and window rules |
 | **🎨 Matugen** | Custom Material You templates |
 | **📝 NeoVim** | LazyVim with small changes |
+
+<img src="assets/2b351775-8844-4cec-9e61-dcc244191827.png" alt="Desktop preview" width="100%" />
 
 >[!WARNING]
 > This is an **EXTREMELY personal** configuration, so expect opinionated choices.
