@@ -1,35 +1,65 @@
-# Greeting at start
-source ~/.config/fish/scripts/greeting.fish
-
 # Exporting variables
-fish_add_path $HOME/.local/bin
+fish_add_path -g $HOME/.local/bin
 
 # Export attribute for variables
-set -gx MANPAGER 'nvim +Man!'
-set -gx FZF_DEFAULT_COMMAND 'fd --type f --hidden --follow'
-set -gx EDITOR nvim
+set -gx GOBIN $HOME/.local/bin
+set -gx CARGO_INSTALL_ROOT $HOME/.local
+set -q EDITOR; or set -gx EDITOR nvim
+set -q VISUAL; or set -gx VISUAL nvim
+set -gx MANPAGER "nvim +Man!"
 
-# List directory contents
-alias ls='eza -l --color=always --group-directories-first --icons=always'
-alias la='eza -a --color=always --group-directories-first --icons=always'
-alias ll='eza -al --color=always --group-directories-first --icons=always'
-alias lt='eza -lTL=2 --color=always --group-directories-first --icons=always'
+if status is-interactive
+    # Disable welcome message
+    set -g fish_greeting
 
-# Core utilities
-alias cat="bat -p"
+    # Greetings on terminal open
+    if type -q cowsay; and test -f ~/.config/fish/scripts/greeting.fish
+        source ~/.config/fish/scripts/greeting.fish
+    end
 
-# Change the working directory
-alias ..="cd .."
-alias ...="cd ../.."
-alias ....="cd ../../.."
-alias grep="rg --color=auto"
+    # Prompt
+    type -q starship; and starship init fish | source
 
-# System information tool
-alias ff="fastfetch"
+    # Smarter cd command
+    type -q zoxide; and zoxide init fish --cmd cd | source
 
-# The stupid content tracker
-alias ga="git add ."
-alias gcl="git clone"
-alias gcm="git commit -m"
-alias gpl="git pull"
-alias gps="git push"
+    # Cat clone with syntax highlighting and git information
+    type -q bat; and alias cat="bat -pp"
+
+    # Recursively search the current directory for lines matching a pattern
+    type -q rg; and alias grep="rg --color=auto"
+
+    # Find entries in the filesystem
+    if type -q fd
+        set -gx FZF_DEFAULT_COMMAND "fd --hidden --follow --exclude .git"
+        set -gx FZF_CTRL_T_COMMAND $FZF_DEFAULT_COMMAND
+        set -gx FZF_ALT_C_COMMAND "fd --type d --hidden --follow --exclude .git"
+    end
+
+    # Command-line fuzzy finder
+    type -q fzf; and fzf --fish | source
+
+    # Modern replacement for ls
+    if type -q eza
+        set -l eza_opts --color=auto --group-directories-first --icons=auto
+        alias ls="eza -l $eza_opts"
+        alias la="eza -a $eza_opts"
+        alias ll="eza -al $eza_opts"
+        alias lt="eza -lT -L=2 $eza_opts"
+    end
+
+    # Change the working directory
+    abbr -a .. "cd .."
+    abbr -a ... "cd ../.."
+    abbr -a .... "cd ../../.."
+
+    # System information tool
+    abbr -a ff fastfetch
+
+    # The stupid content tracker
+    abbr -a ga "git add"
+    abbr -a gcl "git clone"
+    abbr -a gcm "git commit -m"
+    abbr -a gpl "git pull"
+    abbr -a gps "git push"
+end
