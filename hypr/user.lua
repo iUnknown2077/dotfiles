@@ -1,35 +1,28 @@
---- Env ---
-
---- Execs ---
+--- Autostart ---
 hl.on("hyprland.start", function()
 	hl.exec_cmd("protonvpn-app")
 	hl.exec_cmd("pika-backup-monitor")
 	hl.exec_cmd("sleep 3 && shelly-notifications")
 end)
 
---- General ---
+--- Keyboard & Input ---
 hl.config({
 	input = {
 		kb_layout = "pl",
-		--kb_options = "compose:caps",
-		numlock_by_default = true,
-		repeat_delay = 250,
-		repeat_rate = 35,
+		kb_variant = "",
+		kb_options = "",
 
 		follow_mouse = 1,
-		off_window_axis_events = 2,
+		sensitivity = 0,
 		accel_profile = "flat",
 
 		touchpad = {
-			natural_scroll = true,
-			disable_while_typing = true,
-			clickfinger_behavior = true,
-			scroll_factor = 0.7,
+			natural_scroll = false,
 		},
 	},
 })
 
---- Keybinds ---
+--- Binds ---
 hl.bind("SUPER + SHIFT + RETURN", hl.dsp.exec_cmd("kitty", { float = true, center = true, size = { 900, 600 } })) -- Floating terminal
 hl.unbind("SUPER + E")
 hl.bind("SUPER + E", hl.dsp.exec_cmd("dolphin")) -- File manager
