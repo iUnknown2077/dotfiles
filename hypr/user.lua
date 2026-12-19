@@ -72,14 +72,6 @@ hl.window_rule({
 	idle_inhibit = "fullscreen",
 	immediate = true,
 })
-hl.window_rule({
-	match = {
-		class = "^([Ss]team)$",
-		title = "negative:^([Ss]team)$",
-	},
-	float = true,
-	center = true,
-})
 
 -- Games
 hl.window_rule({
@@ -120,10 +112,10 @@ hl.window_rule({
 
 -- Viewers
 hl.window_rule({
-	match = { class = "^(imv|mpv|zathura)$" },
+	match = { class = "^(imv|mpv|org.pwmt.zathura)$" },
 	float = true,
 	center = true,
-	size = { 875, 600 },
+	size = { 1100, 700 },
 })
 
 -- HDR in fullscreen disabled
