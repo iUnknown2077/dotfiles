@@ -50,6 +50,27 @@ quality-of-life scripts.
 
 <br>
 
+## 📁 Structure
+
+```text
+hypr/user.lua             🔗  ~/.config/hypr/user.lua
+fish/user.fish            🔗  ~/.config/fish/user.fish
+fish/scripts/             🔗  ~/.config/fish/scripts/
+matugen/templates/custom  🔗  ~/.config/matugen/templates/custom/
+btop/btop.conf            📋  ~/.config/btop/btop.conf
+yazi/yazi.toml            🔗  ~/.config/yazi/yazi.toml
+zathura/zathurarc         🔗  ~/.config/zathura/zathurarc
+fastfetch/assets          🔗  ~/.config/fastfetch/assets/
+cliamp/config.toml        🔗  ~/.config/cliamp/config.toml
+obsidian/user-flags.conf  🔗  ~/.config/obsidian/user-flags.conf
+opencode/*.json           🔗  ~/.config/opencode/
+nvim/                     🔗  ~/.config/nvim
+MangoHud/presets          ⚙️  used by scripts/performance-overlay
+scripts/                  🔗  ~/.local/bin/
+```
+
+<br>
+
 ## ⌨️ Keybinds
 
 Only my additions - volume/media keys and the rest live in the ii base config.
