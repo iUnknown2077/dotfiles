@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-# Required programs
+# Check required dependencies
 for cmd in yt-dlp ffmpeg; do
   command -v "$cmd" >/dev/null 2>&1 || {
     echo "❌ Missing program: $cmd" >&2; exit 1
@@ -14,26 +14,26 @@ if [[ -z "$MUSIC_DIR" || "$MUSIC_DIR" == "$HOME" ]]; then
   MUSIC_DIR="$HOME/Music"
 fi
 
-# Folder name
+# Ask for the target folder name
 read -rp "📁 Folder name: " FOLDER_NAME
 if [[ -z "$FOLDER_NAME" || "$FOLDER_NAME" == *"/"* || "$FOLDER_NAME" == "." || "$FOLDER_NAME" == ".." ]]; then
   echo "❌ Enter a valid name (no slashes)." >&2
   exit 1
 fi
 
-# Create a folder
+# Create the target folder
 TARGET_DIR="$MUSIC_DIR/$FOLDER_NAME"
 mkdir -p "$TARGET_DIR"
 echo "✅ Folder: $TARGET_DIR"
 
-# Playlist link
+# Ask for the playlist URL
 read -rp "🔗 Playlist link: " PLAYLIST_URL
 if [[ ! "$PLAYLIST_URL" =~ ^https?:// ]]; then
   echo "❌ That doesn't look like a link." >&2
   exit 1
 fi
 
-# Download
+# Download and convert to Opus
 cd "$TARGET_DIR"
 
 yt-dlp \

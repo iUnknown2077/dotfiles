@@ -2,6 +2,7 @@
 
 set -euo pipefail
 
+# Preset labels mapped to their config files
 declare -A FILES=(
   ["FPS only"]="$HOME/dotfiles/MangoHud/presets/MangoHud-1.conf"
   ["Horizontal"]="$HOME/dotfiles/MangoHud/presets/MangoHud-2.conf"
@@ -9,6 +10,7 @@ declare -A FILES=(
   ["Detailed"]="$HOME/dotfiles/MangoHud/presets/MangoHud-4.conf"
 )
 
+# Display order for the picker (bash maps are unordered)
 ORDER=("FPS only" "Horizontal" "Extended" "Detailed")
 
 DEST="$HOME/.config/MangoHud/MangoHud.conf"

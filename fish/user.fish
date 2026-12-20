@@ -1,7 +1,7 @@
-# Exporting variables
+# Add user-local binaries to PATH
 fish_add_path -g $HOME/.local/bin
 
-# Export attribute for variables
+# Export environment variables
 set -gx GOBIN $HOME/.local/bin
 set -gx CARGO_INSTALL_ROOT $HOME/.local
 set -q EDITOR; or set -gx EDITOR nvim
@@ -17,7 +17,7 @@ if status is-interactive
         source ~/.config/fish/scripts/greeting.fish
     end
 
-    # Prompt
+    # Cross-shell prompt
     type -q starship; and starship init fish | source
 
     # Smarter cd command
@@ -29,7 +29,7 @@ if status is-interactive
     # Recursively search the current directory for lines matching a pattern
     type -q rg; and alias grep="rg --color=auto"
 
-    # Find entries in the filesystem
+    # Use fd as fzf's default file source
     if type -q fd
         set -gx FZF_DEFAULT_COMMAND "fd --hidden --follow --exclude .git"
         set -gx FZF_CTRL_T_COMMAND $FZF_DEFAULT_COMMAND

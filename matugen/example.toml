@@ -1,4 +1,4 @@
-# Overrides
+# Custom template overrides
 [templates.discord]
 input_path = '~/.config/matugen/templates/custom/discord.css'
 output_path = '~/.config/vesktop/themes/matugen.css'

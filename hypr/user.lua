@@ -24,17 +24,17 @@ hl.config({
 
 --- Binds ---
 hl.bind("SUPER + SHIFT + RETURN", hl.dsp.exec_cmd("kitty", { float = true, center = true, size = { 900, 600 } })) -- Floating terminal
-hl.bind("SUPER + ALT + E", hl.dsp.exec_cmd("kitty -1 fish -c yazi")) -- Yazi, File manager
+hl.bind("SUPER + ALT + E", hl.dsp.exec_cmd("kitty -1 fish -c yazi")) -- Yazi (File manager)
 hl.unbind("SUPER + E")
-hl.bind("SUPER + E", hl.dsp.exec_cmd("dolphin")) -- Dolphin, File manager
+hl.bind("SUPER + E", hl.dsp.exec_cmd("dolphin")) -- Dolphin (File manager)
 hl.unbind("SUPER + W")
-hl.bind("SUPER + W", hl.dsp.exec_cmd("firefox")) -- Browser
+hl.bind("SUPER + W", hl.dsp.exec_cmd("firefox")) -- Firefox (Browser)
 hl.unbind("SUPER + C")
-hl.bind("SUPER + C", hl.dsp.exec_cmd("kitty -1 fish -c nvim")) -- Code editor
+hl.bind("SUPER + C", hl.dsp.exec_cmd("kitty -1 fish -c nvim")) -- NeoVim (Code editor)
 hl.unbind("SUPER + X")
-hl.bind("SUPER + X", hl.dsp.exec_cmd("obsidian")) -- Text editor
+hl.bind("SUPER + X", hl.dsp.exec_cmd("obsidian")) -- Obsidian (Text editor)
 hl.unbind("CTRL + SHIFT + ESCAPE")
-hl.bind("CTRL + SHIFT + ESCAPE", hl.dsp.exec_cmd("kitty -1 fish -c btop")) -- Task manager
+hl.bind("CTRL + SHIFT + ESCAPE", hl.dsp.exec_cmd("kitty -1 fish -c btop")) -- btop (Task manager)
 
 --- Rules ---
 
@@ -103,7 +103,7 @@ hl.window_rule({
 	size = { 1500, 850 },
 })
 
--- Volume control
+-- Volume mixer
 hl.window_rule({
 	match = { class = "^(pavucontrol-qt)$" },
 	float = true,
@@ -119,7 +119,7 @@ hl.window_rule({
 	size = { 1100, 700 },
 })
 
--- HDR in fullscreen disabled
+-- Disable automatic HDR
 hl.config({
 	render = {
 		cm_auto_hdr = 0,

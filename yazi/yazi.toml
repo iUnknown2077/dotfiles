@@ -1,7 +1,7 @@
-# yazi.
+# Config file for yazi
 
 [mgr]
-# show dotfiles in listings.
+# Show hidden files
 show_hidden = true
 
 [opener]
