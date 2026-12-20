@@ -13,7 +13,7 @@ if status is-interactive
     set -g fish_greeting
 
     # Greetings on terminal open
-    if type -q cowsay; and test -f ~/.config/fish/scripts/greeting.fish
+    if type -q cowsay; and type -q lolcat; and test -f ~/.config/fish/scripts/greeting.fish
         source ~/.config/fish/scripts/greeting.fish
     end
 

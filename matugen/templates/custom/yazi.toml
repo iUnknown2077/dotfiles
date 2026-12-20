@@ -75,9 +75,9 @@ title_error = { fg = "{{colors.error.default.hex}}" }
 
 [filetype]
 rules = [
-	{ mime = "image/*", fg = "#94e2d5" },
-	{ mime = "{audio,video}/*", fg = "#f9e2af" },
-	{ mime = "application/{zip,gzip,x-tar,x-bzip2,x-7z-compressed,x-rar,vnd.rar,x-xz,zstd}", fg = "#f5c2e7" },
+	{ mime = "image/*", fg = "{{colors.tertiary.default.hex}}" },
+	{ mime = "{audio,video}/*", fg = "{{colors.secondary.default.hex}}" },
+	{ mime = "application/{zip,gzip,x-tar,x-bzip2,x-7z-compressed,x-rar,vnd.rar,x-xz,zstd}", fg = "{{colors.primary.default.hex}}" },
 	{ url = "*", is = "orphan", fg = "{{colors.error_container.default.hex}}" },
 	{ url = "*", is = "exec", fg = "{{colors.on_error_container.default.hex}}" },
 	{ url = "*/", fg = "{{colors.surface_tint.default.hex}}", bold = true },

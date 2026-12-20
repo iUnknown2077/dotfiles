@@ -3,11 +3,14 @@
 set -euo pipefail
 
 # Preset labels mapped to their config files
+SCRIPT_PATH="$(readlink -f -- "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(dirname -- "$SCRIPT_PATH")"
+REPO_DIR="$(dirname -- "$SCRIPT_DIR")"
 declare -A FILES=(
-  ["FPS only"]="$HOME/dotfiles/MangoHud/presets/MangoHud-1.conf"
-  ["Horizontal"]="$HOME/dotfiles/MangoHud/presets/MangoHud-2.conf"
-  ["Extended"]="$HOME/dotfiles/MangoHud/presets/MangoHud-3.conf"
-  ["Detailed"]="$HOME/dotfiles/MangoHud/presets/MangoHud-4.conf"
+  ["FPS only"]="$REPO_DIR/MangoHud/presets/MangoHud-1.conf"
+  ["Horizontal"]="$REPO_DIR/MangoHud/presets/MangoHud-2.conf"
+  ["Extended"]="$REPO_DIR/MangoHud/presets/MangoHud-3.conf"
+  ["Detailed"]="$REPO_DIR/MangoHud/presets/MangoHud-4.conf"
 )
 
 # Display order for the picker (bash maps are unordered)
