@@ -1,13 +1,18 @@
 <div align="center">
 
-<br>
+<img src="assets/logo-banner.png" alt="ii-p3drovfx" />
 
-# ii-p3drovfx
-## **A material 3 expressive shell for Hyprland**
+<br><br>
 
-<br>
+<img src="assets/subtitle-dark.png" width="692" alt="A material 3 expressive shell for Hyprland" />
+
+<br><br>
+
+
 
 <img src="assets/a4dff372-0ec7-4ca7-bd31-e5c38e3a3a02.png" alt="Desktop preview" width="100%" />
+
+
 
 </div>
 
