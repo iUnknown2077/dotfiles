@@ -27,7 +27,7 @@ My personal Hyprland setup for **P3DROVFX** dotfiles.
 | **🐟 Fish** | QoL aliases and variables |
 | **🪟 Hyprland** | Custom keybinds and window rules |
 | **🎨 Matugen** | Custom Material You templates |
-| **📝 NeoVim** | LazyVim with small changes |
+| **📝 Scripts** | YouTube Music ripper, steamdeck MangoHud presets |
 
 <br>
 
@@ -44,6 +44,7 @@ My personal Hyprland setup for **P3DROVFX** dotfiles.
 | Keys | Action |
 |-----|-----|
 | `SUPER + ALT + RETURN` | Floating Kitty |
+| `SUPER + ALT + E` | Yazi |
 | `SUPER + E` | Dolphin |
 | `SUPER + W` | Firefox |
 | `SUPER + C` | NeoVim |

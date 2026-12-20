@@ -1,3 +1,7 @@
+[templates.discord]
+input_path = '~/.config/matugen/templates/custom/discord.css'
+output_path = '~/.config/vesktop/themes/matugen.css'
+
 [templates.fastfetch]
 input_path = '~/.config/matugen/templates/custom/fastfetch.jsonc'
 output_path = '~/.config/fastfetch/config.jsonc'
