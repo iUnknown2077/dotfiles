@@ -42,10 +42,10 @@ if status is-interactive
     # Modern replacement for ls
     if type -q eza
         set -l eza_opts --color=auto --group-directories-first --icons=auto
-        alias ls="eza -l $eza_opts"
-        alias la="eza -a $eza_opts"
-        alias ll="eza -al $eza_opts"
-        alias lt="eza -lT -L=2 $eza_opts"
+        alias ls="eza -lh $eza_opts"
+        alias lsa="ls -a"
+        alias lt="eza -lT -L=2 --git $eza_opts"
+        alias lta="lt -a"
     end
 
     # Change the working directory
