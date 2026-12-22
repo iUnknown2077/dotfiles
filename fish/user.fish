@@ -58,8 +58,12 @@ if status is-interactive
 
     # The stupid content tracker
     abbr -a ga "git add"
+    abbr -a gaa "git add --all"
+    abbr -a gs "git status -sb"
+    abbr -a gd "git diff"
+    abbr -a gds "git diff --staged"
     abbr -a gcl "git clone"
-    abbr -a gcm "git commit -m"
+    abbr -a gcm --set-cursor 'git commit -m "%"'
     abbr -a gpl "git pull"
     abbr -a gps "git push"
 end
