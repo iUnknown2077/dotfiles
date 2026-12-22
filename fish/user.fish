@@ -13,34 +13,34 @@ if status is-interactive
     set -g fish_greeting
 
     # Greetings on terminal open
-    if type -q cowsay; and type -q lolcat; and test -f ~/.config/fish/scripts/greeting.fish
+    if command -q cowsay; and command -q lolcat; and test -f ~/.config/fish/scripts/greeting.fish
         source ~/.config/fish/scripts/greeting.fish
     end
 
     # Cross-shell prompt
-    type -q starship; and starship init fish | source
+    command -q starship; and starship init fish | source
 
     # Smarter cd command
-    type -q zoxide; and zoxide init fish --cmd cd | source
+    command -q zoxide; and zoxide init fish --cmd cd | source
 
     # Cat clone with syntax highlighting and git information
-    type -q bat; and alias cat="bat -pp"
+    command -q bat; and alias cat="bat -pp"
 
     # Recursively search the current directory for lines matching a pattern
-    type -q rg; and alias grep="rg --color=auto"
+    command -q rg; and alias grep="rg --color=auto"
 
     # Use fd as fzf's default file source
-    if type -q fd
+    if command -q fd
         set -gx FZF_DEFAULT_COMMAND "fd --hidden --follow --exclude .git"
         set -gx FZF_CTRL_T_COMMAND $FZF_DEFAULT_COMMAND
         set -gx FZF_ALT_C_COMMAND "fd --type d --hidden --follow --exclude .git"
     end
 
     # Command-line fuzzy finder
-    type -q fzf; and fzf --fish | source
+    command -q fzf; and fzf --fish | source
 
     # Modern replacement for ls
-    if type -q eza
+    if command -q eza
         set -l eza_opts --color=auto --group-directories-first --icons=auto
         alias ls="eza -lh $eza_opts"
         alias lsa="eza -lha $eza_opts"
