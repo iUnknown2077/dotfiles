@@ -43,9 +43,9 @@ if status is-interactive
     if type -q eza
         set -l eza_opts --color=auto --group-directories-first --icons=auto
         alias ls="eza -lh $eza_opts"
-        alias lsa="ls -a"
+        alias lsa="eza -lha $eza_opts"
         alias lt="eza -lT -L=2 --git $eza_opts"
-        alias lta="lt -a"
+        alias lta="eza -lTa -L=2 --git $eza_opts"
     end
 
     # Change the working directory
