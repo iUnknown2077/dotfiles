@@ -95,6 +95,14 @@ hl.window_rule({
 	size = { 1920, 1080 },
 })
 
+-- VMs
+hl.window_rule({
+	match = { title = "^(.*QEMU/KVM.*)$" },
+	float = true,
+	center = true,
+	size = { 1600, 900 },
+})
+
 -- File manager
 hl.window_rule({
 	match = { class = "^(org.kde.dolphin)$" },
