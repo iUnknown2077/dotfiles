@@ -84,7 +84,10 @@ hl.window_rule({
 	immediate = true,
 })
 hl.window_rule({
-	match = { class = "^(steam_app.*)$" },
+	match = {
+		class = "^(steam_app.*)$",
+		title = "^(.*[Ff]ortnite.*)$",
+	},
 	no_blur = true,
 	no_shadow = true,
 	opaque = true,
