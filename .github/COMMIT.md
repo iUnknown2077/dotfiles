@@ -46,9 +46,6 @@ feat(zathura): fit pages to width and copy selections to the clipboard
 
 fix(hypr): limit the no-blur game rule to Fortnite
 
-The rule matched every steam_app window, so all Steam games lost blur and
-shadows. It now also checks the window title.
-
 Why (optional): [your reason]
 
 <diff>
