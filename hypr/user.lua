@@ -26,7 +26,7 @@ hl.config({
 hl.bind("SUPER + ALT + RETURN", hl.dsp.exec_cmd("kitty", { float = true, center = true, size = { 900, 600 } })) -- Branding (Floating Kitty)
 hl.bind("SUPER + ALT + E", hl.dsp.exec_cmd("kitty -1 fish -c yazi")) -- Yazi (File manager)
 hl.unbind("SUPER + E")
-hl.bind("SUPER + E", hl.dsp.exec_cmd("dolphin")) -- Dolphin (File manager)
+hl.bind("SUPER + E", hl.dsp.exec_cmd("~/.config/quickshell/ii/scripts/filemanager/launch.sh")) -- ii (File manager)
 hl.unbind("SUPER + W")
 hl.bind("SUPER + W", hl.dsp.exec_cmd("firefox")) -- Firefox (Browser)
 hl.unbind("SUPER + C")
