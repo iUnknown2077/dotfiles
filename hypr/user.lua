@@ -100,7 +100,10 @@ hl.window_rule({
 
 -- VMs
 hl.window_rule({
-	match = { title = "^(.*QEMU/KVM.*)$" },
+	match = {
+		class = "^(virt-manager)$",
+		title = "^(.*QEMU/KVM.*)$",
+	},
 	float = true,
 	center = true,
 	size = { 1600, 900 },
