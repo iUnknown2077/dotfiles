@@ -23,18 +23,18 @@ hl.config({
 })
 
 --- Binds ---
-hl.bind("SUPER + ALT + RETURN", hl.dsp.exec_cmd("kitty", { float = true, center = true, size = { 900, 600 } })) -- Branding (Floating Kitty)
-hl.bind("SUPER + ALT + E", hl.dsp.exec_cmd("kitty -1 fish -c yazi")) -- Yazi (File manager)
+hl.bind("SUPER + ALT + RETURN", hl.dsp.exec_cmd("kitty", { float = true, center = true, size = { 900, 600 } })) -- Terminal
+hl.bind("SUPER + ALT + E", hl.dsp.exec_cmd("kitty -1 fish -c yazi")) -- TUI, File manager
 hl.unbind("SUPER + E")
-hl.bind("SUPER + E", hl.dsp.exec_cmd("~/.config/quickshell/ii/scripts/filemanager/launch.sh")) -- ii (File manager)
+hl.bind("SUPER + E", hl.dsp.exec_cmd("~/.config/quickshell/ii/scripts/filemanager/launch.sh")) -- GUI, File manager
 hl.unbind("SUPER + W")
-hl.bind("SUPER + W", hl.dsp.exec_cmd("firefox")) -- Firefox (Browser)
+hl.bind("SUPER + W", hl.dsp.exec_cmd("firefox")) -- Browser
 hl.unbind("SUPER + C")
-hl.bind("SUPER + C", hl.dsp.exec_cmd("kitty -1 fish -c nvim")) -- NeoVim (Code editor)
+hl.bind("SUPER + C", hl.dsp.exec_cmd("kitty -1 fish -c nvim")) -- Code editor
 hl.unbind("SUPER + X")
-hl.bind("SUPER + X", hl.dsp.exec_cmd("obsidian")) -- Obsidian (Text editor)
+hl.bind("SUPER + X", hl.dsp.exec_cmd("obsidian")) -- Text editor
 hl.unbind("CTRL + SHIFT + ESCAPE")
-hl.bind("CTRL + SHIFT + ESCAPE", hl.dsp.exec_cmd("kitty -1 fish -c btop")) -- btop (Task manager)
+hl.bind("CTRL + SHIFT + ESCAPE", hl.dsp.exec_cmd("kitty -1 fish -c btop")) -- Task manager
 
 --- Rules ---
 
@@ -127,7 +127,7 @@ hl.window_rule({
 
 -- Viewers
 hl.window_rule({
-	match = { class = "^(imv|mpv|org.pwmt.zathura)$" },
+	match = { class = "^(mpv|org.pwmt.zathura)$" },
 	float = true,
 	center = true,
 	size = { 1100, 700 },

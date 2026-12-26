@@ -1,100 +1,317 @@
 /**
- * @name midnight
- * @description A dark, rounded discord theme.
- * @author refact0r
- * @version 1.6.2
- * @invite nz87hXyvcy
- * @website https://github.com/refact0r/midnight-discord
- * @source https://github.com/refact0r/midnight-discord/blob/master/midnight.theme.css
- * @authorId 508863359777505290
- * @authorLink https://www.refact0r.dev
-*/
+ * @name Material Discord
+ * @version 3.0.7
+ * @description A theme based on Google's Material Design (with dynamic Matugen Material You palette)
+ * @author CapnKitten
+ *
+ * @website http://github.com/CapnKitten
+ * @source https://github.com/CapnKitten/BetterDiscord/blob/master/Themes/Material-Discord/css/source.css
+ * @donate https://paypal.me/capnkitten
+ * @invite jzJkA6Z
+ */
 
-/* IMPORTANT: make sure to enable dark mode in discord settings for the theme to apply properly!!! */
+@import url("https://capnkitten.github.io/BetterDiscord/Themes/Material-Discord/css/source.css");
+@import url("https://capnkitten.github.io/BetterDiscord/Themes/Material-Discord/css/addons/material-you/source.css");
 
-@import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
-
-/* customize things here */
 :root {
-	/* font, change to 'gg sans' for default discord font*/
-	--font: 'figtree';
+    /* APP FONT SETTINGS */
+    --app-font: "Google Sans Flex";
+    --app-font-width: 100;
+    --app-font-roundness: 100;
 
-	/* top left corner text */
-	--corner-text: 'Midnight';
+    /* ACCENT HSL AND TEXT COLOR SETTINGS */
+    --accent-hue: {{colors.primary.default.hue}};
+    --accent-saturation: {{colors.primary.default.saturation}}%;
+    --accent-lightness: {{colors.primary.default.lightness}}%;
+    --accent-text-color: {{colors.on_primary.default.hex}};
+    --accent-button-action: {{colors.on_primary.default.hex}};
 
-	/* color of status indicators and window controls */
-    --online-indicator: {{colors.inverse_primary.default.hex}};     /* change to #23a55a for default green */
-	--dnd-indicator: {{colors.error.default.hex}};                  /* change to #f13f43 for default red */
-	--idle-indicator: {{colors.tertiary_container.default.hex}};    /* change to #f0b232 for default yellow */
-	--streaming-indicator: {{colors.on_primary.default.hex}};       /* change to #593695 for default purple */
+    /* ALERT HSL AND TEXT COLOR SETTINGS */
+    --alert-hue: {{colors.error.default.hue}};
+    --alert-saturation: {{colors.error.default.saturation}}%;
+    --alert-lightness: {{colors.error.default.lightness}}%;
+    --alert-text-color: {{colors.on_error.default.hex}};
 
-	/* accent colors */
-    --accent-1: {{colors.tertiary.default.hex}};            /* links */
-	--accent-2: {{colors.primary.default.hex}};             /* general unread/mention elements, some icons when active */
-	--accent-3: {{colors.primary.default.hex}};             /* accent buttons */
-	--accent-4: {{colors.surface_bright.default.hex}};      /* accent buttons when hovered */
-	--accent-5: {{colors.primary_fixed_dim.default.hex}};   /* accent buttons when clicked */
-    --accent-new: {{colors.inverse_primary.default.hex}};   /* user panel mute & deafen buttons */
-	--mention:  {{colors.surface.default.hex}};             /* mentions & mention messages */
-	--mention-hover: {{colors.surface_bright.default.hex}}; /* mentions & mention messages when hovered */
+    /* WARNING HSL AND TEXT COLOR SETTINGS */
+    --warning-hue: {{colors.tertiary.default.hue}};
+    --warning-saturation: {{colors.tertiary.default.saturation}}%;
+    --warning-lightness: {{colors.tertiary.default.lightness}}%;
+    --warning-text-color: {{colors.on_tertiary.default.hex}};
 
-	/* text colors */
-	--text-0: {{colors.surface.default.hex}};               /* text on colored elements */
-	--text-1: {{colors.on_surface.default.hex}};            /* other normally white text */
-	--text-2: {{colors.on_surface.default.hex}};            /* headings and important text */
-	--text-3: {{colors.on_surface_variant.default.hex}};    /* normal text */
-	--text-4: {{colors.on_surface_variant.default.hex}};    /* icon buttons and channels */
-	--text-5: {{colors.outline.default.hex}};               /* muted channels/chats and timestamps */
+    /* SUCCESS HSL AND TEXT COLOR SETTINGS */
+    --success-hue: {{colors.primary.default.hue}};
+    --success-saturation: {{colors.primary.default.saturation}}%;
+    --success-lightness: {{colors.primary.default.lightness}}%;
+    --success-text-color: {{colors.on_primary.default.hex}};
 
-	/* background and dark colors */
-    --bg-1: {{colors.surface_variant.default.hex}};                             /* dark buttons when clicked */
-	--bg-2: {{colors.surface_container_high.default.hex}};              /* dark buttons */
-	--bg-3: {{colors.surface_container_low.default.hex}};               /* spacing, secondary elements */
-	--bg-4: {{colors.surface.default.hex}};                             /* main background color */
-	--hover: {{colors.surface_bright.default.hex}};                     /* channels and buttons when hovered */
-	--active: {{colors.surface_bright.default.hex}};                    /* channels and buttons when clicked or selected */
-	--message-hover: {{colors.surface_bright.default.hex}};             /* messages when hovered */
+    /* MESSAGE SETTINGS */
+    --message-radius: 18px;
+    --message-padding-top: 8px;
+    --message-padding-side: 12px;
 
-	/* amount of spacing and padding */
-	--spacing: 12px;
+    /* MESSAGE MEDIA SETTINGS */
+    --media-radius: 10px;
 
-	/* animations */
-	/* ALL ANIMATIONS CAN BE DISABLED WITH REDUCED MOTION IN DISCORD SETTINGS */
-	--list-item-transition: 0.2s ease;  /* channels/members/settings hover transition */
-	--unread-bar-transition: 0.2s ease; /* unread bar moving into view transition */
-	--moon-spin-transition: 0.4s ease;  /* moon icon spin */
-	--icon-spin-transition: 1s ease;    /* round icon button spin (settings, emoji, etc.) */
+    /* CARD SETTINGS */
+    --card-radius: 8px;
+    --card-radius-big: 18px;
 
-	/* corner roundness (border-radius) */
-	--roundness-xl: 22px; /* roundness of big panel outer corners */
-	--roundness-l: 20px; /* popout panels */
-	--roundness-m: 16px; /* smaller panels, images, embeds */
-	--roundness-s: 12px; /* members, settings inputs */
-	--roundness-xs: 10px; /* channels, buttons */
-	--roundness-xxs: 8px; /* searchbar, small elements */
+    /* BUTTON SETTINGS */
+    --button-height: 40px;
+    --button-padding: 16px;
+    --button-action-color: {{colors.on_primary.default.hex}};
 
-	/* direct messages moon icon */
-	/* change to block to show, none to hide */
-	--discord-icon: none; /* discord icon */
-	--moon-icon: block; /* moon icon */
-	--moon-icon-url: url('https://upload.wikimedia.org/wikipedia/commons/c/c4/Font_Awesome_5_solid_moon.svg'); /* custom icon url */
-	--moon-icon-size: auto;
+    /* INPUT SETTINGS */
+    --input-height: 40px;
+    --input-padding: 12px;
 
-	/* filter uncolorable elements to fit theme */
-	/* (just set to none, they're too much work to configure) */
-	--login-bg-filter: saturate(0.3) hue-rotate(-15deg) brightness(0.4); /* login background artwork */
-	--green-to-accent-3-filter: hue-rotate(56deg) saturate(1.43); /* add friend page explore icon */
-	--blurple-to-accent-3-filter: hue-rotate(304deg) saturate(0.84) brightness(1.2); /* add friend page school icon */
+    /* POPOUT AND MODAL SETTINGS */
+    --popout-radius: 8px;
+    --popout-radius-big: 18px;
+
+    /* TOOLTIP SETTINGS */
+    --tooltip-color: {{colors.surface_container_highest.default.hex}};
+    --tooltip-text-color: {{colors.on_surface.default.hex}};
+    --tooltip-font-size: 12px;
+    --tooltip-padding: 8px;
+    --tooltip-radius: 8px;
+
+    /* SCROLLBAR SETTINGS */
+    --scrollbar-width: 10px;
+    --scrollbar-thin-width: 6px;
 }
 
-/* Selected chat/friend text */
-.selected_f5eb4b,
-.selected_f6f816 .link_d8bfb3 {
-  color: var(--text-0) !important;
-  background: var(--accent-3) !important;
+/* MATERIAL YOU DARK THEME SETTINGS & MATERIAL 3 TOKENS */
+.theme-dark {
+    /* Base Material You addon parameters */
+    --saturation-modifier: 0.31;
+    --lightness-modifier: 0.225;
+    --text-lightness-modifier: 1.0;
+
+    /* Direct Material 3 Surface Tokens generated by Matugen */
+    --main-color: {{colors.surface.dark.hex}};
+    --main-alt: {{colors.surface_container_lowest.dark.hex}};
+    --sidebar-panel-color: {{colors.surface_container_low.dark.hex}};
+    --status-picker-color: {{colors.surface_container.dark.hex}};
+    --profile-body-background-color: {{colors.surface_container_low.dark.hex}};
+
+    /* Messages */
+    --message-color: {{colors.surface_container.dark.hex}};
+    --message-color-hover: {{colors.surface_container_high.dark.hex}};
+    --message-color-alt: {{colors.surface_container_low.dark.hex}};
+    --attachment-color: {{colors.surface_container_highest.dark.hex}};
+
+    /* Textarea / Chat Input */
+    --main-textarea-color: {{colors.surface_container_high.dark.hex}};
+    --main-textarea-inner-color: {{colors.surface_container_highest.dark.hex}};
+    --main-textarea-button-color: {{colors.on_surface_variant.dark.hex}};
+
+    /* Popouts & Modals */
+    --popout-color: {{colors.surface_container_high.dark.hex}};
+    --popout-color-with-blur: {{colors.surface_container_high.dark.hex}}f0;
+    --popout-color-alt: {{colors.surface_container.dark.hex}};
+    --popout-header-border: {{colors.outline_variant.dark.hex}};
+    --separator-color: {{colors.outline_variant.dark.hex}};
+
+    /* Inputs */
+    --input-color: {{colors.surface_container_highest.dark.hex}};
+    --input-color-alt: {{colors.surface_container_high.dark.hex}};
+    --input-border-color: {{colors.outline.dark.hex}};
+    --input-text-color: {{colors.on_surface.dark.hex}};
+    --input-placeholder-color: {{colors.on_surface_variant.dark.hex}};
+    --input-pill-color: {{colors.surface_container_highest.dark.hex}};
+
+    /* Cards */
+    --card-color-filled: {{colors.surface_container.dark.hex}};
+    --card-color-hover: {{colors.surface_container_high.dark.hex}};
+    --card-color-active: {{colors.surface_container_highest.dark.hex}};
+    --card-color-alt: {{colors.surface_container_low.dark.hex}};
+    --card-border-color: {{colors.outline_variant.dark.hex}};
+    --card-header-text-color: {{colors.on_surface.dark.hex}};
+    --card-button-color: {{colors.surface_container_highest.dark.hex}};
+    --card-button-color-hover: {{colors.primary_container.dark.hex}};
+    --activity-card-color: {{colors.surface_container_low.dark.hex}};
+    --activity-card-color--hover: {{colors.surface_container.dark.hex}};
+    --activity-card-color--active: {{colors.surface_container_high.dark.hex}};
+    --activity-card-color--inset: {{colors.surface_container_lowest.dark.hex}};
+
+    /* Typography / Text */
+    --header-secondary: {{colors.on_surface_variant.dark.hex}};
+    --interactive-muted: {{colors.outline.dark.hex}};
+    --text-disabled: {{colors.outline.dark.hex}};
+    --menu-item-text-color: {{colors.on_surface.dark.hex}};
+    --menu-item-hover: {{colors.surface_container_highest.dark.hex}};
+    --menu-item-select: {{colors.primary_container.dark.hex}};
+
+    /* Accents & Brand */
+    --accent-hsl: {{colors.primary.dark.hue}}, calc({{colors.primary.dark.saturation}}% * var(--saturation-factor)), {{colors.primary.dark.lightness}}%;
+    --accent-hsl--material-you: {{colors.primary.dark.hue}}, calc({{colors.primary.dark.saturation}}% * var(--saturation-factor)), {{colors.primary.dark.lightness}}%;
+    --accent-text-color: {{colors.on_primary.dark.hex}};
+    --accent-text-color--material-you: {{colors.on_primary.dark.hex}};
+    --accent-secondary-color: {{colors.secondary_container.dark.hex}};
+    --accent-secondary-text-color: {{colors.on_secondary_container.dark.hex}};
+    --button-link-accent-text-color: {{colors.primary.dark.hex}};
+    --text-brand: {{colors.primary.dark.hex}};
+    --text-link: {{colors.primary.dark.hex}};
+
+    /* Alerts / Warnings / Success */
+    --alert-hsl: {{colors.error.dark.hue}}, calc({{colors.error.dark.saturation}}% * var(--saturation-factor)), {{colors.error.dark.lightness}}%;
+    --alert-text-color: {{colors.on_error.dark.hex}};
+    --warning-hsl: {{colors.tertiary.dark.hue}}, calc({{colors.tertiary.dark.saturation}}% * var(--saturation-factor)), {{colors.tertiary.dark.lightness}}%;
+    --warning-text-color: {{colors.on_tertiary.dark.hex}};
+    --success-hsl: {{colors.primary.dark.hue}}, calc({{colors.primary.dark.saturation}}% * var(--saturation-factor)), {{colors.primary.dark.lightness}}%;
+    --success-text-color: {{colors.on_primary.dark.hex}};
+
+    /* Switches & Sliders */
+    --switch-knob-color: {{colors.outline.dark.hex}};
+    --switch-knob-checked: {{colors.on_primary.dark.hex}};
+    --switch-slider-color: {{colors.surface_container_highest.dark.hex}};
+    --switch-slider-checked: {{colors.primary.dark.hex}};
+    --slider-bar-background: {{colors.surface_container_highest.dark.hex}};
+    --slider-mark-color: {{colors.outline.dark.hex}};
+    --slider-grabber-pill: {{colors.primary.dark.hex}};
+
+    /* Scrollbar */
+    --scrollbar-color: {{colors.outline_variant.dark.hex}};
 }
 
-.selected_f6f816 .link_d8bfb3 * {
-  color: var(--text-0) !important;
-  fill: var(--text-0) !important;
+/* MATERIAL YOU LIGHT THEME SETTINGS & MATERIAL 3 TOKENS */
+.theme-light {
+    /* Base Material You addon parameters */
+    --saturation-modifier: 0.74;
+    --lightness-modifier: 2.125;
+    --text-lightness-modifier: 1.0;
+
+    /* Direct Material 3 Surface Tokens generated by Matugen */
+    --main-color: {{colors.surface.light.hex}};
+    --main-alt: {{colors.surface_container_lowest.light.hex}};
+    --sidebar-panel-color: {{colors.surface_container_low.light.hex}};
+    --status-picker-color: {{colors.surface_container.light.hex}};
+    --profile-body-background-color: {{colors.surface_container_low.light.hex}};
+
+    /* Messages */
+    --message-color: {{colors.surface_container.light.hex}};
+    --message-color-hover: {{colors.surface_container_high.light.hex}};
+    --message-color-alt: {{colors.surface_container_low.light.hex}};
+    --attachment-color: {{colors.surface_container_highest.light.hex}};
+
+    /* Textarea / Chat Input */
+    --main-textarea-color: {{colors.surface_container_high.light.hex}};
+    --main-textarea-inner-color: {{colors.surface_container_highest.light.hex}};
+    --main-textarea-button-color: {{colors.on_surface_variant.light.hex}};
+
+    /* Popouts & Modals */
+    --popout-color: {{colors.surface_container_lowest.light.hex}};
+    --popout-color-with-blur: {{colors.surface_container_lowest.light.hex}}f0;
+    --popout-color-alt: {{colors.surface_container.light.hex}};
+    --popout-header-border: {{colors.outline_variant.light.hex}};
+    --separator-color: {{colors.outline_variant.light.hex}};
+
+    /* Inputs */
+    --input-color: {{colors.surface_container_highest.light.hex}};
+    --input-color-alt: {{colors.surface_container_high.light.hex}};
+    --input-border-color: {{colors.outline.light.hex}};
+    --input-text-color: {{colors.on_surface.light.hex}};
+    --input-placeholder-color: {{colors.on_surface_variant.light.hex}};
+    --input-pill-color: {{colors.surface_container_highest.light.hex}};
+
+    /* Cards */
+    --card-color-filled: {{colors.surface_container.light.hex}};
+    --card-color-hover: {{colors.surface_container_high.light.hex}};
+    --card-color-active: {{colors.surface_container_highest.light.hex}};
+    --card-color-alt: {{colors.surface_container_low.light.hex}};
+    --card-border-color: {{colors.outline_variant.light.hex}};
+    --card-header-text-color: {{colors.on_surface.light.hex}};
+    --card-button-color: {{colors.surface_container_highest.light.hex}};
+    --card-button-color-hover: {{colors.primary_container.light.hex}};
+    --activity-card-color: {{colors.surface_container_low.light.hex}};
+    --activity-card-color--hover: {{colors.surface_container.light.hex}};
+    --activity-card-color--active: {{colors.surface_container_high.light.hex}};
+    --activity-card-color--inset: {{colors.surface_container_lowest.light.hex}};
+
+    /* Typography / Text */
+    --header-secondary: {{colors.on_surface_variant.light.hex}};
+    --interactive-muted: {{colors.outline.light.hex}};
+    --text-disabled: {{colors.outline.light.hex}};
+    --menu-item-text-color: {{colors.on_surface.light.hex}};
+    --menu-item-hover: {{colors.surface_container_highest.light.hex}};
+    --menu-item-select: {{colors.primary_container.light.hex}};
+
+    /* Accents & Brand */
+    --accent-hsl: {{colors.primary.light.hue}}, calc({{colors.primary.light.saturation}}% * var(--saturation-factor)), {{colors.primary.light.lightness}}%;
+    --accent-hsl--material-you: {{colors.primary.light.hue}}, calc({{colors.primary.light.saturation}}% * var(--saturation-factor)), {{colors.primary.light.lightness}}%;
+    --accent-text-color: {{colors.on_primary.light.hex}};
+    --accent-text-color--material-you: {{colors.on_primary.light.hex}};
+    --accent-secondary-color: {{colors.secondary_container.light.hex}};
+    --accent-secondary-text-color: {{colors.on_secondary_container.light.hex}};
+    --button-link-accent-text-color: {{colors.primary.light.hex}};
+    --text-brand: {{colors.primary.light.hex}};
+    --text-link: {{colors.primary.light.hex}};
+
+    /* Alerts / Warnings / Success */
+    --alert-hsl: {{colors.error.light.hue}}, calc({{colors.error.light.saturation}}% * var(--saturation-factor)), {{colors.error.light.lightness}}%;
+    --alert-text-color: {{colors.on_error.light.hex}};
+    --warning-hsl: {{colors.tertiary.light.hue}}, calc({{colors.tertiary.light.saturation}}% * var(--saturation-factor)), {{colors.tertiary.light.lightness}}%;
+    --warning-text-color: {{colors.on_tertiary.light.hex}};
+    --success-hsl: {{colors.primary.light.hue}}, calc({{colors.primary.light.saturation}}% * var(--saturation-factor)), {{colors.primary.light.lightness}}%;
+    --success-text-color: {{colors.on_primary.light.hex}};
+
+    /* Switches & Sliders */
+    --switch-knob-color: {{colors.outline.light.hex}};
+    --switch-knob-checked: {{colors.on_primary.light.hex}};
+    --switch-slider-color: {{colors.surface_container_highest.light.hex}};
+    --switch-slider-checked: {{colors.primary.light.hex}};
+    --slider-bar-background: {{colors.surface_container_highest.light.hex}};
+    --slider-mark-color: {{colors.outline.light.hex}};
+    --slider-grabber-pill: {{colors.primary.light.hex}};
+
+    /* Scrollbar */
+    --scrollbar-color: {{colors.outline_variant.light.hex}};
+}
+
+/* Discord components that still use native tokens instead of Material Discord's. */
+:is(:root.theme-dark, :root.theme-light, .theme-dark, .theme-light) {
+    --background-primary: var(--main-color);
+    --background-secondary: var(--sidebar-panel-color);
+    --background-secondary-alt: var(--status-picker-color);
+    --background-tertiary: var(--main-alt);
+    --background-floating: var(--popout-color);
+    --background-base-lowest: var(--main-alt);
+    --background-base-lower: var(--sidebar-panel-color);
+    --background-base-low: var(--main-color);
+    --bg-base-primary: var(--main-color);
+    --bg-base-secondary: var(--sidebar-panel-color);
+    --bg-base-tertiary: var(--main-alt);
+    --bg-surface-overlay: var(--popout-color);
+    --bg-surface-raised: var(--card-color-filled);
+    --background-modifier-hover: var(--card-color-hover);
+    --background-modifier-active: var(--card-color-active);
+    --background-modifier-selected: var(--menu-item-select);
+    --input-background: var(--input-color);
+    --border-subtle: var(--separator-color);
+
+    --text-normal: var(--input-text-color);
+    --text-primary: var(--input-text-color);
+    --text-strong: var(--input-text-color);
+    --text-secondary: var(--header-secondary);
+    --text-subtle: var(--header-secondary);
+    --text-tertiary: var(--header-secondary);
+    --text-muted: var(--header-secondary);
+    --header-primary: var(--input-text-color);
+    --channels-default: var(--header-secondary);
+    --channel-icon: var(--header-secondary);
+    --icon-strong: var(--input-text-color);
+    --icon-secondary: var(--header-secondary);
+    --icon-subtle: var(--header-secondary);
+    --interactive-normal: var(--header-secondary);
+    --interactive-hover: var(--input-text-color);
+    --interactive-active: var(--input-text-color);
+    --interactive-text-default: var(--header-secondary);
+
+    --brand-500: var(--text-link);
+    --button-filled-brand-background: var(--text-link);
+    --button-filled-brand-background-hover: color-mix(in srgb, var(--text-link) 88%, var(--accent-text-color));
+    --button-filled-brand-text: var(--accent-text-color);
+    --mention-foreground: var(--accent-secondary-text-color);
+    --mention-background: var(--accent-secondary-color);
 }

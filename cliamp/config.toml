@@ -1,6 +1,0 @@
-# Shuffle on startup
-shuffle = true
-
-# Default directory for the file browser (opened with 'o')
-initial_directory = "~/Muzyka"
-theme = ""

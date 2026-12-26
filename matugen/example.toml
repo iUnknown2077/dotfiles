@@ -7,6 +7,10 @@ output_path = '~/.config/vesktop/themes/matugen.css'
 input_path = '~/.config/matugen/templates/custom/fastfetch.jsonc'
 output_path = '~/.config/fastfetch/config.jsonc'
 
+[templates.mpv]
+input_path = '~/.config/matugen/templates/custom/mpv.conf'
+output_path = '~/.config/mpv/ii-colors.conf'
+
 [templates.starship]
 input_path = '~/.config/matugen/templates/custom/starship.toml'
 output_path = '~/.config/starship.toml'
