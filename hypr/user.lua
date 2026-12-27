@@ -59,14 +59,16 @@ hl.window_rule({
 
 -- Signal
 hl.window_rule({
-	match = { class = "^([Ss]ignal)$" },
+	match = { class = "^(signal)$" },
 	focus_on_activate = false,
 	no_screen_share = true,
 })
 
 -- Game launchers
 hl.window_rule({
-	match = { class = "^([Ss]team|[Hh]eroic|net.lutris.Lutris|io.github.Faugus.faugus-launcher)$" },
+	match = {
+		class = "^([Ss]team|[Hh]eroic|net\\.lutris\\.Lutris|io\\.github\\.Faugus\\.faugus-launcher|org\\.prismlauncher\\.PrismLauncher)$",
+	},
 	no_blur = true,
 	no_shadow = true,
 	opaque = true,
@@ -76,7 +78,7 @@ hl.window_rule({
 
 -- Games
 hl.window_rule({
-	match = { class = "^(gamescope)$" },
+	match = { class = "^(gamescope|com\\.mojang\\.minecraft)$" },
 	no_blur = true,
 	no_shadow = true,
 	opaque = true,
@@ -107,30 +109,6 @@ hl.window_rule({
 	float = true,
 	center = true,
 	size = { 1600, 900 },
-})
-
--- File manager
-hl.window_rule({
-	match = { class = "^(org.kde.dolphin)$" },
-	float = true,
-	center = true,
-	size = { 1500, 850 },
-})
-
--- Volume mixer
-hl.window_rule({
-	match = { class = "^(pavucontrol-qt)$" },
-	float = true,
-	center = true,
-	size = { 1280, 800 },
-})
-
--- Viewers
-hl.window_rule({
-	match = { class = "^(mpv|org.pwmt.zathura)$" },
-	float = true,
-	center = true,
-	size = { 1100, 700 },
 })
 
 -- Disable automatic HDR
