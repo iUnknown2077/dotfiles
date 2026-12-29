@@ -53,7 +53,7 @@ quality-of-life scripts.
 ## 📁 Structure
 
 ```text
-hypr/user.lua             🔗  ~/.config/hypr/user.lua
+hypr/user/                🔗  ~/.config/hypr/user/
 fish/user.fish            🔗  ~/.config/fish/user.fish
 fish/scripts/             🔗  ~/.config/fish/scripts/
 matugen/templates/custom  🔗  ~/.config/matugen/templates/custom/
@@ -79,7 +79,7 @@ Only my additions - volume/media keys and the rest live in the ii base config.
 |-----|-----|
 | `SUPER + ALT + RETURN` | Floating Kitty |
 | `SUPER + ALT + E` | Yazi |
-| `SUPER + E` | Dolphin |
+| `SUPER + E` | ii File Manager |
 | `SUPER + W` | Firefox |
 | `SUPER + C` | NeoVim |
 | `SUPER + X` | Obsidian |
