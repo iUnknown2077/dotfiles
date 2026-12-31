@@ -35,14 +35,14 @@ quality-of-life scripts.
 | **🐟 Fish** | QoL aliases, abbrs, PATH setup, greeting |
 | **🎨 Matugen** | Extra 'Material-You' templates |
 | **📊 btop** | Minimal seed config with a matugen palette |
-| **📂 Yazi** | Editor-first open rules (NeoVim for text/config files) |
-| **📄 Zathura** | Matugen palette include |
 | **🖥️ Fastfetch** | Android-17 inspired layout with custom logo |
-| **🎵 Cliamp** | Shuffle on start, music folder default |
+| **🎬 mpv** | Minimal config with a matugen palette include |
+| **📝 NeoVim** | LazyVim setup with custom dashboard and colorscheme |
 | **🗒️ Obsidian** | Electron flags (Wayland IME, GPU) |
 | **🤖 OpenCode** | Minimal config |
-| **📝 NeoVim** | LazyVim setup with custom dashboard and colorscheme |
 | **⚙️ Scripts** | YouTube Music ripper, MangoHud presets picker |
+| **📂 Yazi** | Editor-first open rules (NeoVim for text/config files) |
+| **📄 Zathura** | Matugen palette include |
 
 <br>
 
@@ -53,20 +53,20 @@ quality-of-life scripts.
 ## 📁 Structure
 
 ```text
-hypr/user/                🔗  ~/.config/hypr/user/
-fish/user.fish            🔗  ~/.config/fish/user.fish
-fish/scripts/             🔗  ~/.config/fish/scripts/
-matugen/templates/custom  🔗  ~/.config/matugen/templates/custom/
 btop/btop.conf            📋  ~/.config/btop/btop.conf
-yazi/yazi.toml            🔗  ~/.config/yazi/yazi.toml
-zathura/zathurarc         🔗  ~/.config/zathura/zathurarc
 fastfetch/assets          🔗  ~/.config/fastfetch/assets/
-cliamp/config.toml        🔗  ~/.config/cliamp/config.toml
+fish/scripts/             🔗  ~/.config/fish/scripts/
+fish/user.fish            🔗  ~/.config/fish/user.fish
+hypr/user/                🔗  ~/.config/hypr/user/
+MangoHud/presets          ⚙️  used by scripts/performance-overlay
+matugen/templates/custom  🔗  ~/.config/matugen/templates/custom/
+mpv/mpv.conf              🔗  ~/.config/mpv/mpv.conf
+nvim/                     🔗  ~/.config/nvim
 obsidian/user-flags.conf  🔗  ~/.config/obsidian/user-flags.conf
 opencode/*.json           🔗  ~/.config/opencode/
-nvim/                     🔗  ~/.config/nvim
-MangoHud/presets          ⚙️  used by scripts/performance-overlay
 scripts/                  🔗  ~/.local/bin/
+yazi/yazi.toml            🔗  ~/.config/yazi/yazi.toml
+zathura/zathurarc         🔗  ~/.config/zathura/zathurarc
 ```
 
 <br>
@@ -117,6 +117,7 @@ All colors come from **matugen**. This repo ships only the extra templates:
 |-----|-----|
 | `custom/discord.css` | `~/.config/vesktop/themes/matugen.css` |
 | `custom/fastfetch.jsonc` | `~/.config/fastfetch/config.jsonc` |
+| `custom/mpv.conf` | `~/.config/mpv/ii-colors.conf` |
 | `custom/starship.toml` | `~/.config/starship.toml` |
 | `custom/yazi.toml` | `~/.config/yazi/theme.toml` |
 
