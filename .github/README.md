@@ -83,7 +83,7 @@ Only my additions - volume/media keys and the rest live in the ii base config.
 | `SUPER + W` | Firefox |
 | `SUPER + C` | NeoVim |
 | `SUPER + X` | Obsidian |
-| `CTRL + SHIFT + ESCAPE` | btop |
+| `CTRL + SHIFT + ESCAPE` | ii System Monitor |
 
 <br>
 
