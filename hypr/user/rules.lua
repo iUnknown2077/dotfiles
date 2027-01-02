@@ -77,5 +77,19 @@ hl.window_rule({
 	},
 	float = true,
 	center = true,
-	size = { 1600, 900 },
+	size = { "monitor_h*0.8*16/9", "monitor_h*0.8" },
+})
+
+-- ii Apps fallback
+hl.window_rule({ -- PDF (9:16)
+	match = { class = "^(org.pwmt.zathura)$" },
+	float = true,
+	center = true,
+	size = { "monitor_h*0.75*9/16", "monitor_h*0.75" },
+})
+hl.window_rule({ -- Gallery, Video and File Manager (16:9)
+	match = { class = "^(imv|mpv|org.kde.dolphin)$" },
+	float = true,
+	center = true,
+	size = { "monitor_h*0.75*16/9", "monitor_h*0.75" },
 })
