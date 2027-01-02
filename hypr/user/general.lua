@@ -15,7 +15,7 @@ hl.config({
 
 		touchpad = {
 			-- Reverse two-finger scroll direction
-			natural_scroll = false,
+			natural_scroll = true,
 		},
 	},
 })
